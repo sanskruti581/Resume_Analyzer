@@ -1,0 +1,10 @@
+const express = require("express");
+const upload = require("../middleware/upload");
+const { uploadResume, getResumeById } = require("../controllers/resumeController");
+
+const router = express.Router();
+
+router.post("/upload-resume", upload.single("resume"), uploadResume);
+router.get("/resume/:id", getResumeById);
+
+module.exports = router;
